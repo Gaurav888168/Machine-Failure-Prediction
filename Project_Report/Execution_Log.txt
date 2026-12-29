@@ -1,0 +1,23 @@
+Machine Failure Prediction - Execution Log
+===========================================
+Working directory: D:\Machine-Failure-Prediction
+Platform: Windows-11-10.0.26300-SP0
+1. python -m pip install -r requirements.txt
+   Dependencies: pandas, scikit-learn, joblib, streamlit.
+2. python train_model.py
+   Output: Test accuracy: 0.979
+              precision    recall  f1-score   support
+
+  No failure       0.98      1.00      0.99      1932
+     Failure       0.93      0.41      0.57        68
+
+    accuracy                           0.98      2000
+   macro avg       0.96      0.71      0.78      2000
+weighted avg       0.98      0.98      0.98      2000
+
+   Confusion matrix: [[1930, 2], [40, 28]]
+   Saved model to: models/machine_failure_model.joblib
+3. python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501 --server.headless true
+   Result: HTTP GET http://127.0.0.1:8501/ succeeded.
+4. Live browser testing completed for normal, temperature, speed, torque, wear,
+   known dataset-failure, boundary, missing, and repeated-prediction scenarios.
